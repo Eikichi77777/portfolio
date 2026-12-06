@@ -13,7 +13,7 @@ class ProjectDialog {
     this.root.hidden = true;
     this.root.innerHTML = `
       <section class="project-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" tabindex="-1">
-        <button class="project-dialog__close" type="button" aria-label="閉じる">×</button>
+        <button class="project-dialog__close" type="button" aria-label="閉じる"><svg class="project-dialog__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         <div class="project-dialog__layout">
           <div class="project-dialog__info">
             <p class="project-dialog__kicker"></p>
@@ -25,8 +25,8 @@ class ProjectDialog {
           <div class="project-dialog__gallery">
             <div class="project-dialog__image-stage">
               <img class="project-dialog__image" alt="">
-              <button class="project-dialog__previous" type="button" aria-label="前の画像">‹</button>
-              <button class="project-dialog__next" type="button" aria-label="次の画像">›</button>
+              <button class="project-dialog__previous" type="button" aria-label="前の画像"><svg class="project-dialog__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15.5 5-7 7 7 7"/></svg></button>
+              <button class="project-dialog__next" type="button" aria-label="次の画像"><svg class="project-dialog__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8.5 5 7 7-7 7"/></svg></button>
             </div>
             <p class="project-dialog__caption" aria-live="polite"></p>
             <div class="project-dialog__thumbnails" aria-label="プロジェクトの画像一覧"></div>

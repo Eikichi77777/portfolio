@@ -18,6 +18,22 @@
 }
 .project-dialog[hidden]{display:none}
 .project-dialog *{box-sizing:border-box}
+.project-dialog__icon{
+  display:block;
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.project-dialog__close,.project-dialog__previous,.project-dialog__next{
+  appearance:none;
+  margin:0;
+  padding:0;
+}
 .project-dialog__panel{
   position:relative;
   isolation:isolate;
