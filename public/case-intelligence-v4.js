@@ -479,4 +479,23 @@
   };
   window.addEventListener('scroll', syncToc, {passive:true});
   syncToc();
+
+  // The product shell is 1280 x 720, even when the legacy iframe was wider.
+  // Scale from the available column width so no blank iframe canvas is shown.
+  const fitEvidenceFrame = stage => {
+    const frame = stage.querySelector('iframe');
+    if (!frame || !stage.clientWidth) return;
+    frame.style.setProperty('width', '1280px', 'important');
+    frame.style.setProperty('height', '720px', 'important');
+    frame.style.setProperty('box-sizing', 'border-box', 'important');
+    frame.style.setProperty('border', '0', 'important');
+    frame.style.setProperty('transform', `translate(-50%,-50%) scale(${stage.clientWidth / 1280})`, 'important');
+  };
+  const evidenceObserver = new ResizeObserver(entries => {
+    entries.forEach(entry => fitEvidenceFrame(entry.target));
+  });
+  root.querySelectorAll('#decisions .decision-editorial-iframe').forEach(stage => {
+    fitEvidenceFrame(stage);
+    evidenceObserver.observe(stage);
+  });
 })();

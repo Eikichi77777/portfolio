@@ -1,3 +1,10 @@
+/* Fit the fixed 1280 x 720 product canvas to its evidence column. */
+#case-intelligence-os #decisions .decision-editorial-iframe{
+  aspect-ratio:16/9!important;
+  height:auto!important;
+  align-self:center;
+}
+
 /* Shared case-study content width */
 #case-intelligence-os.case-intelligence-v3.case-intelligence-v4 .case-doc,
 #case-knowledge-renewal.case-knowledge-v4 .case-doc{

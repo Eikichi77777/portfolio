@@ -1,4 +1,28 @@
 (() => {
+  // Both selected projects share the same dialog chrome and hash navigation.
+  document.querySelectorAll('.project-modal[data-gallery-images]').forEach(modal => {
+    const dialog = modal.querySelector('.project-modal-dialog');
+    const closeButton = modal.querySelector('.project-modal-close');
+    if (!dialog || !closeButton) return;
+    dialog.prepend(closeButton);
+    const close = () => {
+      modal.hidden = false;
+      document.body.classList.remove('modal-open');
+      if (location.hash === `#${modal.id}`) location.hash = 'works';
+      document.querySelector(`[data-modal-target="${modal.id}"]`)?.focus({preventScroll:true});
+    };
+    closeButton.addEventListener('click', close);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) close();
+    });
+    modal.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      close();
+    }, true);
+  });
+
   const webModal = document.getElementById('web-renewal-modal');
   if (webModal) {
     const images = [
